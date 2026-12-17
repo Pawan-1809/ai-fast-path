@@ -193,7 +193,7 @@ FOOT = """</main>
     <span><a href="{home}">All days</a></span>
   </div>
 </footer>
-<script src="{base}assets/copy.js"></script>
+<script src="{base}assets/copy.js?v=2"></script>
 </body>
 </html>
 """
