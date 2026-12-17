@@ -34,6 +34,14 @@ The lesson text is unchanged; the frame around it follows the reference sites (W
 
 Breakpoints: 1180px (sidebar narrows), 900px (right column folds away, menu button appears), 560px (single column).
 
+## Type and accents
+
+The body face is Source Sans 3, self-hosted as one variable woff2 (28 KB), so it stays soft at reading sizes without a request to a font CDN. Body text is 18.5px on desktop, 17.5px on a phone, at 1.66 line height, in a warm off-white (`#E8E6E1`) rather than pure white. JetBrains Mono is kept for code, labels and the small caps rails.
+
+Three accents against the dark ground: teal (`#2FD3AC`) for the technical point, amber (`#F0B863`) for the warning or the thing people get wrong, and indigo (`#9DB0F0`) for the third beat. Section numbers and their rules cycle through the three so a long page has rhythm.
+
+Each day page opens with one marked line, the day's idea in a sentence, taken verbatim from the day's own text. Inside the sections, one or two short spans per day carry a marker stroke: a translucent skewed gradient with an uneven radius, so it reads as a highlighter rather than a block. `accents.py` holds those spans and the build fails loudly if a span no longer matches the lesson text, so a highlight cannot drift onto the wrong words. Measured contrast: body 15.7:1, teal mark 9.3:1, amber mark 9.0:1, inline code 11.3:1.
+
 ## Copyable code blocks
 
 Every code block has a Copy button in its title bar. It uses `navigator.clipboard.writeText`, and falls back to a hidden textarea plus `document.execCommand('copy')` when the clipboard API is unavailable or the page is not a secure context. The button reads "Copied" for 1.6 seconds, then goes back to "Copy". The script is one small file, `assets/copy.js`, loaded normally, so the page keeps a strict `script-src 'self'` policy and needs no inline JavaScript.

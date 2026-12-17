@@ -17,7 +17,7 @@ MUTED = '#A9ADAB'
 TEAL = '#2FD3AC'
 TEAL_FILL = '#12211D'
 MONO = "'JetBrains Mono', ui-monospace, monospace"
-SANS = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+SANS = "'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
 
 T = 20      # card title size
 B = 15.5    # card body size

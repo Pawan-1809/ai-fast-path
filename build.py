@@ -14,6 +14,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import accents
 import figures
 from highlight import highlight_py
 
@@ -46,14 +47,22 @@ def linkify(text):
     return ''.join(out)
 
 
-def inline(text):
+MARK_RE = re.compile('\ue000([a-z]+)\ue001(.*?)\ue002', re.S)
+
+
+def inline(text, marks=()):
+    for span, tone in marks:
+        if span in text:
+            text = text.replace(span, '\ue000%s\ue001%s\ue002' % (tone, span), 1)
     text = esc(text)
     text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
     text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)
-    return linkify(text)
+    text = linkify(text)
+    text = MARK_RE.sub(lambda m: '<mark class="hl hl-%s">%s</mark>' % (m.group(1), m.group(2)), text)
+    return text
 
 
-def render_blocks(lines):
+def render_blocks(lines, marks=()):
     """Render a list of source lines into HTML blocks."""
     out = []
     i = 0
@@ -78,21 +87,21 @@ def render_blocks(lines):
             while i < n and re.match(r'^\s*[-*]\s+', lines[i]):
                 items.append(re.sub(r'^\s*[-*]\s+', '', lines[i].rstrip()))
                 i += 1
-            out.append('<ul class="plain">%s</ul>' % ''.join('<li>%s</li>' % inline(x) for x in items))
+            out.append('<ul class="plain">%s</ul>' % ''.join('<li>%s</li>' % inline(x, marks) for x in items))
             continue
         if re.match(r'^\s*\d+\.\s+', line):
             items = []
             while i < n and re.match(r'^\s*\d+\.\s+', lines[i]):
                 items.append(re.sub(r'^\s*\d+\.\s+', '', lines[i].rstrip()))
                 i += 1
-            out.append('<ol class="plain">%s</ol>' % ''.join('<li>%s</li>' % inline(x) for x in items))
+            out.append('<ol class="plain">%s</ol>' % ''.join('<li>%s</li>' % inline(x, marks) for x in items))
             continue
         para = [line]
         i += 1
         while i < n and lines[i].strip() and not re.match(r'^\s*([-*]|\d+\.)\s+', lines[i]) and not lines[i].lstrip().startswith('```'):
             para.append(lines[i].rstrip())
             i += 1
-        out.append('<p>%s</p>' % inline(' '.join(x.strip() for x in para)))
+        out.append('<p>%s</p>' % inline(' '.join(x.strip() for x in para), marks))
     return '\n'.join(out)
 
 
@@ -234,8 +243,8 @@ def shell(title, desc, body, active=None, toc=None, progress=None, base=''):
 <meta name="theme-color" content="#0B0C0C">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<link rel="preload" href="{base}assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{base}assets/site.css?v=3">
+<link rel="preload" href="{base}assets/fonts/source-sans-3-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{base}assets/site.css?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0C0C'/%3E%3Cpath d='M8 22 L16 9 L24 22' stroke='%232FD3AC' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -265,7 +274,7 @@ def shell(title, desc, body, active=None, toc=None, progress=None, base=''):
     <span><a href="/">All days</a></span>
   </div>
 </footer>
-<script src="{base}assets/site.js?v=3"></script>
+<script src="{base}assets/site.js?v=4"></script>
 </body>
 </html>
 """.format(title=esc(title), desc=esc(desc), base=base, side=''.join(side), body=body,
@@ -337,12 +346,20 @@ def main():
         prev_n = days[idx - 1] if idx > 0 else None
         next_n = days[idx + 1] if idx + 1 < len(days) else None
         CODE_NAMES['python'] = file_names.get(n, 'code.py')
+        day_text = ' '.join(' '.join(l for l in sec['lines']) for sec in d['sections'])
+        marks = accents.marks_for(n, day_text)
+        gone = accents.missing(n, day_text)
+        if gone:
+            print('  day %d: highlight span not found: %r' % (n, gone), file=sys.stderr)
 
         parts = []
         parts.append('<p class="label">AI fast path · Day %d</p>' % n)
         parts.append('<h1>%s</h1>' % inline(d['topic']))
         parts.append('<p class="meta">%s · week 1 · %s</p>' % (
             esc(d['date']), 'delivered' if n in DELIVERED else 'scheduled'))
+        hero = accents.HERO.get(n)
+        if hero:
+            parts.append('<p class="hero-line"><mark class="hl hl-teal">%s</mark></p>' % inline(hero))
         parts.append('<!--TOCM-->')
         img = os.path.join(ROOT, 'assets', 'day', '%d.png' % n)
         if os.path.exists(img):
@@ -362,18 +379,18 @@ def main():
                     done_line = m.group(1)
                     continue
                 keep.append(line)
-            body_html = render_blocks(keep)
-            parts.append('<section class="sec" id="s%d">' % sec['num'])
+            body_html = render_blocks(keep, marks)
+            parts.append('<section class="sec tone-%d" id="s%d">' % ((sec['num'] - 1) % 3 + 1, sec['num']))
             parts.append('<h2 class="sec-h"><span class="sec-num">%02d</span><span>%s</span>'
                          '<a class="anchor" href="#s%d" aria-label="Link to this section">#</a></h2>'
                          % (sec['num'], inline(sec['title']), sec['num']))
             cls = 'sec-body interview' if sec['num'] == 4 else 'sec-body'
             parts.append('<div class="%s">' % cls)
             if sec['num'] == 4:
-                parts.append('<p class="box-label">Read this twice</p>')
+                parts.append('<p class="box-label">The takeaway</p>')
             parts.append(body_html)
             if done_line:
-                parts.append('<div class="callout done"><span class="box-label">Done when</span><p>%s</p></div>' % inline(done_line))
+                parts.append('<div class="callout done"><span class="box-label">Done when</span><p>%s</p></div>' % inline(done_line, marks))
             parts.append('</div></section>')
 
             slot = {1: 'concept', 2: 'why', 3: 'build'}.get(sec['num'])
