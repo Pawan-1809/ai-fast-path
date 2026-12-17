@@ -20,6 +20,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 
   var links = [].slice.call(document.querySelectorAll('.toc-link'));
+  if (links.length) links[0].classList.add('is-active');
   if (!links.length || !('IntersectionObserver' in window)) return;
   var byId = {};
   links.forEach(function (a) {
@@ -37,7 +38,12 @@
     });
     if (!best) return;
     links.forEach(function (a) { a.classList.remove('is-active'); });
-    if (byId[best]) byId[best].classList.add('is-active');
+    var target = byId[best];
+    if (!target) return;
+    target.classList.add('is-active');
+    [].slice.call(document.querySelectorAll('.toc-link')).forEach(function (a) {
+      if (a.getAttribute('href') === target.getAttribute('href')) a.classList.add('is-active');
+    });
   }, { rootMargin: '-80px 0px -60% 0px', threshold: [0, 0.25, 0.6, 1] });
   Object.keys(byId).forEach(function (id) {
     var el = document.getElementById(id);
