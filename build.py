@@ -223,6 +223,7 @@ def shell(title, desc, body, active=None, toc=None, progress=None, base=''):
     if progress:
         prog = '<span class="top-prog">%s</span>' % esc(progress)
 
+    body = body.replace('<!--TOCM-->', toc_mobile)
     return """<!doctype html>
 <html lang="en">
 <head>
@@ -251,7 +252,6 @@ def shell(title, desc, body, active=None, toc=None, progress=None, base=''):
 <div class="shell">
   {side}
   <main class="main">
-    {toc_mobile}
     <article class="article">
       {body}
     </article>
@@ -343,6 +343,7 @@ def main():
         parts.append('<h1>%s</h1>' % inline(d['topic']))
         parts.append('<p class="meta">%s · week 1 · %s</p>' % (
             esc(d['date']), 'delivered' if n in DELIVERED else 'scheduled'))
+        parts.append('<!--TOCM-->')
         img = os.path.join(ROOT, 'assets', 'day', '%d.png' % n)
         if os.path.exists(img):
             parts.append(
