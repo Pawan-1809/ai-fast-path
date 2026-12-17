@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 · API call, tokens, cost — AI fast path</title>
+<meta name="description" content="Day 1 of the AI fast path: API call, tokens, cost.">
+<meta name="theme-color" content="#0B0C0C">
+<meta property="og:title" content="Day 1 · API call, tokens, cost — AI fast path">
+<meta property="og:description" content="Day 1 of the AI fast path: API call, tokens, cost.">
+<meta property="og:type" content="article">
+<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0C0C'/%3E%3Cpath d='M8 22 L16 9 L24 22' stroke='%232FD3AC' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="wordmark" href="../">AI fast path <span>· week 1</span></a>
+    <nav class="top-nav"><a href="../">All days</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<article class="day">
+<p class="label">AI fast path · Day 1</p>
+<h1>API call, tokens, cost</h1>
+<p class="meta" style="margin-top:14px">Wed 16 Dec · week 1 · delivered</p>
+<figure class="figure"><a href="../assets/day/1.png" aria-label="Open the Day 1 diagram full size"><img src="../assets/day/1.png" width="1200" height="800" alt="Diagram for Day 1: API call, tokens, cost"></a><figcaption>Day 1 · tap the diagram for full size</figcaption></figure>
+<section class="sec" id="s1">
+<div class="sec-head"><span class="sec-num">01</span><h2>Concept</h2></div>
+<div class="sec-body">
+<p>LLM API koi jaadu nahi, ek function hai: andar text daalo, bahar text aata hai. Bas do baatein samajh lo. Pehli, model ko tumhara naam yaad nahi rehta. Har call naya call hai. History tum bhejte ho, ya provider ke session id se jodte ho. Doosri, paisa distance pe lagta hai, ride pe jaisa. Text ko "token" me todata jata hai. Ek token roughly 4 characters, aur 100 token roughly 60-80 English words. Input tokens aur output tokens alag rate pe gine jate hain. Analogy: auto ka meter. Har ride ka apna meter, aur driver kal ki ride bhool jata hai jab tak tum na batao.</p>
+</div></section>
+<figure class="figblock"><svg class="fig" viewBox="0 0 460 643" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2FD3AC"/></marker></defs><rect x="16" y="30" width="428" height="85" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="42" width="3" height="61" rx="1.5" fill="#2FD3AC"/><text x="32" y="60" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">Your text</text><text x="32" y="81" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">What you type is the input.</text><text x="432" y="52" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" text-anchor="end" fill="#6E7370">01</text><line x1="230" y1="115" x2="230" y2="131" stroke="#2FD3AC" stroke-width="2" marker-end="url(#ah)"/><rect x="16" y="135" width="428" height="106" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="147" width="3" height="82" rx="1.5" fill="#2FD3AC"/><text x="32" y="165" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">Tokens</text><text x="32" y="186" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Text is cut into tokens.</text><text x="32" y="207" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">1 token is about 4 characters.</text><text x="432" y="157" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" text-anchor="end" fill="#6E7370">02</text><line x1="230" y1="241" x2="230" y2="257" stroke="#2FD3AC" stroke-width="2" marker-end="url(#ah)"/><rect x="16" y="261" width="428" height="106" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="273" width="3" height="82" rx="1.5" fill="#2FD3AC"/><text x="32" y="291" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">One request</text><text x="32" y="312" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Model name + input.</text><text x="32" y="333" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Every call starts fresh.</text><text x="432" y="283" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" text-anchor="end" fill="#6E7370">03</text><line x1="230" y1="367" x2="230" y2="383" stroke="#2FD3AC" stroke-width="2" marker-end="url(#ah)"/><rect x="16" y="387" width="428" height="106" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="399" width="3" height="82" rx="1.5" fill="#2FD3AC"/><text x="32" y="417" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">Output + usage</text><text x="32" y="438" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Output text, plus the input</text><text x="32" y="459" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">and output token counts.</text><text x="432" y="409" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" text-anchor="end" fill="#6E7370">04</text><line x1="230" y1="493" x2="230" y2="509" stroke="#2FD3AC" stroke-width="2" marker-end="url(#ah)"/><rect x="16" y="513" width="428" height="106" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="525" width="3" height="82" rx="1.5" fill="#2FD3AC"/><text x="32" y="543" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">Bill</text><text x="32" y="564" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Input tokens and output tokens</text><text x="32" y="585" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">are billed at different rates.</text><text x="432" y="535" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" text-anchor="end" fill="#6E7370">05</text></svg><figcaption>Inside one call: text becomes tokens, and tokens become the bill.</figcaption></figure>
+<section class="sec" id="s2">
+<div class="sec-head"><span class="sec-num">02</span><h2>Kyun</h2></div>
+<div class="sec-body">
+<p>Interview ka pehla technical sawaal aksar yahi hota hai: "API call me kya hota hai, cost kaise lagti hai". Aur baad me har bug (context bhoolna, bill badhna, jawab repeat hona) inhi do baaton se nikalta hai.</p>
+</div></section>
+<figure class="figblock"><svg class="fig" viewBox="0 0 460 537" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2FD3AC"/></marker></defs><text x="16" y="14" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" text-anchor="start" fill="#2FD3AC">TWO CALLS, TWO METERS</text><rect x="16" y="30" width="428" height="169" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="42" width="3" height="145" rx="1.5" fill="#2FD3AC"/><text x="32" y="60" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">Call 1</text><text x="32" y="81" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Input: your question</text><text x="32" y="102" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Output: an answer</text><text x="32" y="123" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB"></text><text x="32" y="144" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">The model does not remember</text><text x="32" y="165" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">your name.</text><rect x="16" y="215" width="428" height="169" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="227" width="3" height="145" rx="1.5" fill="#2FD3AC"/><text x="32" y="245" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">Call 2</text><text x="32" y="266" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Input: only the new question</text><text x="32" y="287" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Output: an answer</text><text x="32" y="308" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB"></text><text x="32" y="329" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Nothing from the last call</text><text x="32" y="350" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">comes along.</text><line x1="230" y1="384" x2="230" y2="402" stroke="#2FD3AC" stroke-width="2" marker-end="url(#ah)"/><rect x="16" y="404" width="428" height="127" rx="10" fill="#12211D" stroke="#2FD3AC"/><rect x="17" y="416" width="3" height="103" rx="1.5" fill="#2FD3AC"/><text x="32" y="434" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#2FD3AC">Want memory? You send it.</text><text x="32" y="455" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Put the history in the input, or reuse</text><text x="32" y="476" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">the provider session id. A bigger input</text><text x="32" y="497" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">means more input tokens.</text></svg><figcaption>Two calls, two meters. The lower card is what memory costs you.</figcaption></figure>
+<section class="sec" id="s3">
+<div class="sec-head"><span class="sec-num">03</span><h2>Build (~45 min)</h2></div>
+<div class="sec-body">
+<ul class="plain"><li>Naya repo <code>ai-lab</code>. Andar folder <code>day01</code>.</li><li><code>python --version</code>. 3.11 se kam ho to pehle naya Python install karo, warna SDK install hi nahi hoga.</li><li><code>python -m venv .venv</code> phir activate (<code>source .venv/bin/activate</code>, Windows pe <code>.venv\Scripts\activate</code>).</li><li><code>pip install -U google-genai python-dotenv</code></li><li>Key: <a href="https://aistudio.google.com/apikey">https://aistudio.google.com/apikey</a> se banao. Free tier ke liye billing nahi chahiye. <code>.env</code> me <code>GEMINI_API_KEY=...</code> daalo, aur <code>.gitignore</code> me <code>.env</code> sabse pehli line.</li><li><code>hello.py</code>:</li></ul>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button">Copy</button></div><pre><code>import sys
+from dotenv import load_dotenv
+from google import genai
+
+load_dotenv()
+client = genai.Client()
+q = " ".join(sys.argv[1:]) or "Node.js kya hai? 2 line me"
+r = client.interactions.create(model="gemini-4-hydrogen", input=q)
+print(r.output_text)
+print("in:", r.usage.total_input_tokens, "out:", r.usage.total_output_tokens)</code></pre></div>
+<ul class="plain"><li>Chalao: <code>python hello.py "event loop kya hota hai"</code></li></ul>
+<p class="done"><b>Done:</b> jawab + token count print hota hai; repo push ho gaya; <code>git ls-files | grep -i env</code> khaali aata hai (matlab <code>.env</code> track nahi hua).</p>
+</div></section>
+<figure class="figblock"><svg class="fig" viewBox="0 0 460 238" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2FD3AC"/></marker></defs><text x="16" y="14" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" text-anchor="start" fill="#2FD3AC">HELLO.PY</text><rect x="16" y="26" width="428" height="148" rx="9" fill="#101111" stroke="#2E3230"/><text x="30" y="68" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#B7BDBA" xml:space="preserve">r = client.interactions.create(</text><rect x="17" y="76" width="3" height="18" rx="1.5" fill="#2FD3AC"/><text x="30" y="90" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#2FD3AC" xml:space="preserve">    model=&quot;gemini-4-hydrogen&quot;, input=q)</text><text x="30" y="112" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#B7BDBA" xml:space="preserve">print(r.output_text)</text><rect x="17" y="120" width="3" height="18" rx="1.5" fill="#2FD3AC"/><text x="30" y="134" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#2FD3AC" xml:space="preserve">print(r.usage.total_input_tokens,</text><text x="30" y="156" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#B7BDBA" xml:space="preserve">      r.usage.total_output_tokens)</text><circle cx="24" cy="192" r="8" fill="#2FD3AC"/><text x="24" y="196" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle" fill="#0B0C0C">1</text><text x="38" y="196" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">This is the call: model plus input.</text><circle cx="24" cy="211" r="8" fill="#2FD3AC"/><text x="24" y="215" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle" fill="#0B0C0C">2</text><text x="38" y="215" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">Usage: where the token count, and the bill, come from.</text></svg><figcaption>The two lines that matter: the call, and the usage you pay for.</figcaption></figure>
+<section class="sec" id="s4">
+<div class="sec-head"><span class="sec-num">04</span><h2>Interview answer</h2></div>
+<div class="sec-body">
+<p>"An LLM API call is stateless: I send input text, get output text, and pay per token for both sides. So conversation memory is my job, either by resending history or by using the provider's server-side interaction id."</p>
+</div></section>
+<section class="sec" id="s5">
+<div class="sec-head"><span class="sec-num">05</span><h2>Python drill (10 min)</h2></div>
+<div class="sec-body">
+<p>venv aur env variables. <code>.env</code> me ek dummy value daalo, phir <code>python -c "import os; print(os.environ.get('GEMINI_API_KEY'))"</code> chalao. Bina <code>load_dotenv()</code> ke <code>None</code> aayega, ke saath value. Isse samajh jaoge ki key process me kaise aati hai.</p>
+</div></section>
+<section class="sec" id="s6">
+<div class="sec-head"><span class="sec-num">06</span><h2>Sources</h2></div>
+<div class="sec-body">
+<ul class="plain"><li><a href="https://ai.google.dev/gemini-api/docs/quickstart">https://ai.google.dev/gemini-api/docs/quickstart</a></li><li><a href="https://ai.google.dev/gemini-api/docs/tokens">https://ai.google.dev/gemini-api/docs/tokens</a></li><li><a href="https://ai.google.dev/gemini-api/docs/pricing">https://ai.google.dev/gemini-api/docs/pricing</a> (free tier: tokens free, data product improve karne ke liye use hota hai)</li><li><a href="https://pypi.org/project/google-genai/">https://pypi.org/project/google-genai/</a> (v3.9.0, Python &gt;=3.11)</li></ul>
+<p>---</p>
+</div></section>
+<section class="sec" id="videos">
+<div class="sec-head"><span class="sec-num">07</span><h2>Videos</h2></div>
+<div class="sec-body">
+<div class="video">
+<h3><a href="https://www.youtube.com/watch?v=NmkR7V_wTqA&amp;t=58">Why your AI costs spike (tokens explained)</a></h3>
+<p class="vmeta">Update &amp; Restart, Microsoft Learn · 2 Jul 2026 · 11:08 · <span class="stamp">watch 03:56</span></p>
+<p>pehle "token kya hai", phir "token count se cost kaise banti hai" (chapters: 00:58 aur 02:01).</p>
+</div>
+<div class="video">
+<h3><a href="https://www.youtube.com/watch?v=nKSk_TiR8YA&amp;t=33">Most devs don't understand how LLM tokens work</a></h3>
+<p class="vmeta">Matt Pocock · 10:57 · <span class="stamp">watch 02:16</span></p>
+<p>input vs output tokens, aur API ka <code>usage</code> object kaise padho. Code TypeScript me hai, concept same.</p>
+</div>
+</div></section>
+<nav class="pager">
+<a href="../"><span class="p-label">Back to</span><span class="p-title">All days</span></a>
+<a class="next" href="2"><span class="p-label">Next</span><span class="p-title">Day 2 · system instruction vs input, thinking level</span></a>
+</nav>
+</article>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>AI fast path · one hour a day · 16 Dec – 5 Jan</span>
+    <span><a href="../">All days</a></span>
+  </div>
+</footer>
+<script src="../assets/copy.js"></script>
+</body>
+</html>

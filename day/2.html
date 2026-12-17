@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2 · system instruction vs input, thinking level — AI fast path</title>
+<meta name="description" content="Day 2 of the AI fast path: system instruction vs input, thinking level.">
+<meta name="theme-color" content="#0B0C0C">
+<meta property="og:title" content="Day 2 · system instruction vs input, thinking level — AI fast path">
+<meta property="og:description" content="Day 2 of the AI fast path: system instruction vs input, thinking level.">
+<meta property="og:type" content="article">
+<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0C0C'/%3E%3Cpath d='M8 22 L16 9 L24 22' stroke='%232FD3AC' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="wordmark" href="../">AI fast path <span>· week 1</span></a>
+    <nav class="top-nav"><a href="../">All days</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<article class="day">
+<p class="label">AI fast path · Day 2</p>
+<h1>system instruction vs input, thinking level</h1>
+<p class="meta" style="margin-top:14px">Thu 17 Dec · week 1 · delivered</p>
+<figure class="figure"><a href="../assets/day/2.png" aria-label="Open the Day 2 diagram full size"><img src="../assets/day/2.png" width="1200" height="800" alt="Diagram for Day 2: system instruction vs input, thinking level"></a><figcaption>Day 2 · tap the diagram for full size</figcaption></figure>
+<section class="sec" id="s1">
+<div class="sec-head"><span class="sec-num">01</span><h2>Concept</h2></div>
+<div class="sec-body">
+<p>Ab model ko dhang se chalao. Do knobs hain, teesra mar chuka hai. <code>system_instruction</code> = model ko shuru me diya gaya brief: kaun ho, kis tone me bolna, kya kabhi nahi karna. Ye user ke sawaal se alag rehta hai. <code>generation_config</code> = is call ke limits: <code>max_output_tokens</code>, aur <code>thinking_level</code> (low, medium, high, aur neon/hydrogen pe xhigh). Aur <code>temperature</code>? Gemini 4 ise ignore karta hai. Purane tutorials isi pe based hain, isliye unme "temperature badhao" padhoge to confuse hoge. Analogy: naye intern ko subah brief dete ho (system), aur aaj ka kaam dete ho (input). "Thoda creative likhna" bolne se better hai ki brief me hi likh do.</p>
+</div></section>
+<figure class="figblock"><svg class="fig" viewBox="0 0 460 577" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2FD3AC"/></marker></defs><text x="16" y="14" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" text-anchor="start" fill="#2FD3AC">TWO THINGS IN ONE CALL</text><rect x="16" y="30" width="428" height="106" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="42" width="3" height="82" rx="1.5" fill="#2FD3AC"/><text x="32" y="60" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">system_instruction</text><text x="32" y="81" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Who you are, the tone, what never</text><text x="32" y="102" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">to do. A brief, not a question.</text><rect x="16" y="150" width="428" height="106" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="162" width="3" height="82" rx="1.5" fill="#2FD3AC"/><text x="32" y="180" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">input</text><text x="32" y="201" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Today&#x27;s task, i.e. the user question.</text><text x="32" y="222" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">It changes on every call.</text><line x1="230" y1="256" x2="230" y2="274" stroke="#2FD3AC" stroke-width="2" marker-end="url(#ah)"/><rect x="16" y="276" width="428" height="169" rx="10" fill="#12211D" stroke="#2FD3AC"/><rect x="17" y="288" width="3" height="145" rx="1.5" fill="#2FD3AC"/><text x="32" y="306" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#2FD3AC">one request</text><text x="32" y="327" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">The model sees both at once:</text><text x="32" y="348" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">brief first, task after.</text><text x="32" y="369" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB"></text><text x="32" y="390" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">One model, two system prompts,</text><text x="32" y="411" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">two different products.</text><line x1="230" y1="445" x2="230" y2="463" stroke="#2FD3AC" stroke-width="2" marker-end="url(#ah)"/><rect x="16" y="465" width="428" height="106" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="477" width="3" height="82" rx="1.5" fill="#2FD3AC"/><text x="32" y="495" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">the answer</text><text x="32" y="516" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">It stays inside the brief, or the</text><text x="32" y="537" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">brief is wrong.</text></svg><figcaption>How the brief and today's task travel into a single request.</figcaption></figure>
+<figure class="figblock"><svg class="fig" viewBox="0 0 460 309" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2FD3AC"/></marker></defs><text x="16" y="14" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" text-anchor="start" fill="#2FD3AC">WHAT THE THINKING LEVEL CHANGES</text><text x="16" y="52" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#F1F2F0">low</text><rect x="94" y="42" width="190" height="10" rx="5" fill="#232626"/><rect x="94" y="42" width="53" height="10" rx="5" fill="#2FD3AC"/><text x="298" y="52" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">short thinking</text><text x="16" y="90" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#F1F2F0">medium</text><rect x="94" y="80" width="190" height="10" rx="5" fill="#232626"/><rect x="94" y="80" width="104" height="10" rx="5" fill="#2FD3AC"/><text x="298" y="90" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">medium thinking</text><text x="16" y="128" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#F1F2F0">high</text><rect x="94" y="118" width="190" height="10" rx="5" fill="#232626"/><rect x="94" y="118" width="155" height="10" rx="5" fill="#2FD3AC"/><text x="298" y="128" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">long thinking</text><text x="16" y="156" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="start" fill="#6E7370">+ xhigh on neon and hydrogen</text><rect x="16" y="176" width="428" height="127" rx="10" fill="#12211D" stroke="#2FD3AC"/><rect x="17" y="188" width="3" height="103" rx="1.5" fill="#2FD3AC"/><text x="32" y="206" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#2FD3AC">Two things move together</text><text x="32" y="227" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">More thinking means more latency.</text><text x="32" y="248" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Thinking tokens are billed at the</text><text x="32" y="269" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">output rate.</text></svg><figcaption>Thinking level moves latency and thinking tokens together.</figcaption></figure>
+<section class="sec" id="s2">
+<div class="sec-head"><span class="sec-num">02</span><h2>Kyun</h2></div>
+<div class="sec-body">
+<p>System prompt hi product ka asli behaviour hai. Ek hi model, do system prompts, do bilkul alag products. Aur thinking level seedha paise aur latency se juda hai.</p>
+</div></section>
+<section class="sec" id="s3">
+<div class="sec-head"><span class="sec-num">03</span><h2>Build (~45 min)</h2></div>
+<div class="sec-body">
+<p><code>ask.py</code>:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button">Copy</button></div><pre><code>import argparse, time
+from dotenv import load_dotenv
+from google import genai
+
+load_dotenv()
+p = argparse.ArgumentParser()
+p.add_argument("question")
+p.add_argument("--system", default="Tum concise ho. Maximum 3 line.")
+p.add_argument("--level", default="low", choices=["low", "medium", "high"])
+a = p.parse_args()
+
+client = genai.Client()
+t = time.perf_counter()
+r = client.interactions.create(
+    model="gemini-4-hydrogen",
+    system_instruction=a.system,
+    input=a.question,
+    generation_config={"thinking_level": a.level, "max_output_tokens": 400},
+)
+print(r.output_text)
+print(f"{time.perf_counter() - t:.1f}s out={r.usage.total_output_tokens} thought={r.usage.total_thought_tokens}")</code></pre></div>
+<p>Ek reasoning wala sawaal lo, <code>--level low</code> aur <code>--level high</code> pe chalao, teen cheezein note karo: time, output tokens, thought tokens. Phir cost nikalo: paid rate <code>gemini-4-hydrogen</code> ka $1.50 per 1M input aur $7.50 per 1M output hai. 1000 input + 300 output = $0.0015 + $0.00225, matlab lagbhag 0.4 cent. Tum free tier pe ho to abhi zero, par formula aata hona chahiye.</p>
+<p class="done"><b>Done:</b> README me 4 column ka table: level, time, output tokens, thought tokens. Aur ek line: kaun sa level kis kaam ke liye.</p>
+</div></section>
+<figure class="figblock"><svg class="fig" viewBox="0 0 460 260" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2FD3AC"/></marker></defs><text x="16" y="14" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" text-anchor="start" fill="#2FD3AC">ASK.PY</text><rect x="16" y="26" width="428" height="170" rx="9" fill="#101111" stroke="#2E3230"/><text x="30" y="68" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#B7BDBA" xml:space="preserve">r = client.interactions.create(</text><text x="30" y="90" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#B7BDBA" xml:space="preserve">    model=&quot;gemini-4-hydrogen&quot;,</text><rect x="17" y="98" width="3" height="18" rx="1.5" fill="#2FD3AC"/><text x="30" y="112" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#2FD3AC" xml:space="preserve">    system_instruction=a.system,</text><text x="30" y="134" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#B7BDBA" xml:space="preserve">    input=a.question,</text><rect x="17" y="142" width="3" height="18" rx="1.5" fill="#2FD3AC"/><text x="30" y="156" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#2FD3AC" xml:space="preserve">    generation_config={&quot;thinking_level&quot;: a.level,</text><text x="30" y="178" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#B7BDBA" xml:space="preserve">                       &quot;max_output_tokens&quot;: 400})</text><circle cx="24" cy="214" r="8" fill="#2FD3AC"/><text x="24" y="218" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle" fill="#0B0C0C">1</text><text x="38" y="218" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">The brief, sent with every single call.</text><circle cx="24" cy="233" r="8" fill="#2FD3AC"/><text x="24" y="237" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle" fill="#0B0C0C">2</text><text x="38" y="237" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">The two knobs that cost time and money.</text></svg><figcaption>Where the brief and the two knobs sit in the call.</figcaption></figure>
+<section class="sec" id="s4">
+<div class="sec-head"><span class="sec-num">04</span><h2>Interview answer</h2></div>
+<div class="sec-body">
+<p>"I shape behaviour with a system instruction plus generation config, not sampling knobs, because current Gemini models ignore temperature entirely. I pick thinking level per task and measure tokens and latency, because that is where cost and speed come from."</p>
+</div></section>
+<section class="sec" id="s5">
+<div class="sec-head"><span class="sec-num">05</span><h2>Python drill (10 min)</h2></div>
+<div class="sec-body">
+<p>f-strings aur <code>time.perf_counter()</code>. Ek loop me 3 baar kuch chalao, har baar <code>f"{i}: {dt:.3f}s"</code> print karo. <code>time.time()</code> se farq ye hai ki <code>perf_counter()</code> measuring ke liye bana hai.</p>
+</div></section>
+<section class="sec" id="s6">
+<div class="sec-head"><span class="sec-num">06</span><h2>Sources</h2></div>
+<div class="sec-body">
+<ul class="plain"><li><a href="https://ai.google.dev/gemini-api/docs/text-generation">https://ai.google.dev/gemini-api/docs/text-generation</a> (system_instruction, generation_config, temperature deprecation note)</li><li><a href="https://ai.google.dev/gemini-api/docs/thinking">https://ai.google.dev/gemini-api/docs/thinking</a></li><li><a href="https://ai.google.dev/gemini-api/docs/troubleshooting">https://ai.google.dev/gemini-api/docs/troubleshooting</a> (parameter table: temperature ignored on 3.6+ and 4)</li><li><a href="https://ai.google.dev/gemini-api/docs/openai">https://ai.google.dev/gemini-api/docs/openai</a> (reasoning_effort ↔ thinking_level mapping)</li></ul>
+<p>---</p>
+</div></section>
+<section class="sec" id="videos">
+<div class="sec-head"><span class="sec-num">07</span><h2>Videos</h2></div>
+<div class="sec-body">
+<div class="video">
+<h3><a href="https://www.youtube.com/watch?v=iZ0IuOa9-2E&amp;t=44">System vs user prompt — Explained in Detail</a></h3>
+<p class="vmeta">software-engineer-blog · 8 Dec 2026 · 7:38 · <span class="stamp">watch 02:37</span></p>
+<p>system role vs user role, "rules card vs order slip" wala analogy, aur dono ek hi input me kaise judte hain.</p>
+</div>
+<div class="video">
+<h3><a href="https://www.youtube.com/watch?v=42DKLSfo10E&amp;t=603">Ultimate Gemini Guide: Gemini 4 Argon</a></h3>
+<p class="vmeta">AI Master · 6 Nov 2026 · 15:43 · <span class="stamp">watch 11:01</span></p>
+<p>low / medium / high thinking level, aur thinking tokens output rate pe bill hote hain.</p>
+<p class="note">ye app ke UI ka demo hai; API me yahi cheez <code>generation_config.thinking_level</code> hai.</p>
+</div>
+</div></section>
+<nav class="pager">
+<a href="1"><span class="p-label">Previous</span><span class="p-title">Day 1 · API call, tokens, cost</span></a>
+<a class="next" href="3"><span class="p-label">Next</span><span class="p-title">Day 3 · structured output + validation gate</span></a>
+</nav>
+</article>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>AI fast path · one hour a day · 16 Dec – 5 Jan</span>
+    <span><a href="../">All days</a></span>
+  </div>
+</footer>
+<script src="../assets/copy.js"></script>
+</body>
+</html>

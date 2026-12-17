@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5 · page se chunk, overlap — AI fast path</title>
+<meta name="description" content="Day 5 of the AI fast path: page se chunk, overlap.">
+<meta name="theme-color" content="#0B0C0C">
+<meta property="og:title" content="Day 5 · page se chunk, overlap — AI fast path">
+<meta property="og:description" content="Day 5 of the AI fast path: page se chunk, overlap.">
+<meta property="og:type" content="article">
+<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0C0C'/%3E%3Cpath d='M8 22 L16 9 L24 22' stroke='%232FD3AC' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="wordmark" href="../">AI fast path <span>· week 1</span></a>
+    <nav class="top-nav"><a href="../">All days</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<article class="day">
+<p class="label">AI fast path · Day 5</p>
+<h1>page se chunk, overlap</h1>
+<p class="meta" style="margin-top:14px">Sun 20 Dec · week 1 · scheduled</p>
+<figure class="figure"><a href="../assets/day/5.png" aria-label="Open the Day 5 diagram full size"><img src="../assets/day/5.png" width="1200" height="800" alt="Diagram for Day 5: page se chunk, overlap"></a><figcaption>Day 5 · tap the diagram for full size</figcaption></figure>
+<section class="sec" id="s1">
+<div class="sec-head"><span class="sec-num">01</span><h2>Concept</h2></div>
+<div class="sec-body">
+<p>PDF text file nahi hai. Wo layout hai: text boxes, positions, fonts. Isliye <code>extract_text()</code> se jo milta hai wo ek stream hota hai, aur usme line breaks kahin bhi aa sakte hain. Doosri baat: model ka context bada hai (hydrogen 1M tokens), par bhejna sasta nahi. Aur jawab dhoondhne ke liye poora document zaroori bhi nahi hota. Isliye chunk karte hain: page ka text, ~800 characters ke tukdon me, 200 character overlap ke saath, aur har chunk me uska page number. Analogy: 200 page ki report kisi ko poori thama kar "isme se ye batao" kehne ke bajaye, wo 3 page dete ho jahan topic aata hai.</p>
+</div></section>
+<figure class="figblock"><svg class="fig" viewBox="0 0 460 308" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2FD3AC"/></marker></defs><text x="16" y="14" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" text-anchor="start" fill="#2FD3AC">PAGE TO CHUNKS</text><rect x="16" y="30" width="428" height="106" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="42" width="3" height="82" rx="1.5" fill="#2FD3AC"/><text x="32" y="60" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">One page of text</text><text x="32" y="81" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">extract_text() gives one stream,</text><text x="32" y="102" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">line breaks anywhere.</text><rect x="16" y="158" width="428" height="30" rx="6" fill="#232626"/><rect x="16" y="158" width="210" height="30" rx="6" fill="#2FD3AC" opacity="0.5"/><text x="26" y="178" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#0B0C0C">chunk 1 · 800 characters</text><rect x="16" y="196" width="428" height="30" rx="6" fill="#232626"/><rect x="166" y="196" width="210" height="30" rx="6" fill="#2FD3AC" opacity="0.5"/><text x="176" y="216" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#0B0C0C">chunk 2 · 800 characters</text><line x1="166" y1="152" x2="166" y2="230" stroke="#2FD3AC" stroke-width="1.5" stroke-dasharray="3 4"/><text x="172" y="246" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="start" fill="#2FD3AC">200 overlap</text><text x="16" y="274" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">Step 600 characters: an 800 chunk, a 200</text><text x="16" y="290" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">overlap, page number in every chunk.</text></svg><figcaption>800-character chunks, a 600 step, and the 200 overlap between them.</figcaption></figure>
+<figure class="figblock"><svg class="fig" viewBox="0 0 460 346" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2FD3AC"/></marker></defs><text x="16" y="14" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" text-anchor="start" fill="#2FD3AC">OVERLAP SAVES THE SENTENCE</text><rect x="16" y="30" width="428" height="127" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="42" width="3" height="103" rx="1.5" fill="#2FD3AC"/><text x="32" y="60" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">Without overlap</text><text x="32" y="81" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">A sentence gets cut at the edge.</text><text x="32" y="102" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Half in chunk 1, half in chunk 2:</text><text x="32" y="123" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">retrieval misses it.</text><rect x="16" y="171" width="428" height="127" rx="10" fill="#12211D" stroke="#2FD3AC"/><rect x="17" y="183" width="3" height="103" rx="1.5" fill="#2FD3AC"/><text x="32" y="201" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#2FD3AC">With overlap</text><text x="32" y="222" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Chunk 2 starts 200 characters back.</text><text x="32" y="243" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">The whole sentence stays inside</text><text x="32" y="264" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">at least one chunk.</text><text x="16" y="320" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">That is why the chunk is 800 and</text><text x="16" y="336" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">the step is 600.</text></svg><figcaption>What overlap buys you at the edge of a chunk.</figcaption></figure>
+<section class="sec" id="s2">
+<div class="sec-head"><span class="sec-num">02</span><h2>Kyun</h2></div>
+<div class="sec-body">
+<p>Yahi Week 2 ke RAG ka neev hai. Aur overlap isliye ki sentence page ke kinare pe na kat jaye.</p>
+</div></section>
+<section class="sec" id="s3">
+<div class="sec-head"><span class="sec-num">03</span><h2>Build (~45 min)</h2></div>
+<div class="sec-body">
+<p><code>pip install pypdf</code> (v7.3.1). <code>chunk.py</code>:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button">Copy</button></div><pre><code>import json, sys
+from pypdf import PdfReader
+
+reader = PdfReader(sys.argv[1])
+chunks, cid = [], 0
+for pno, page in enumerate(reader.pages, start=1):
+    text = (page.extract_text() or "").strip()
+    if not text:
+        print(f"page {pno}: khaali (scanned ho sakta hai)")
+        continue
+    i = 0
+    while i &lt; len(text):
+        part = text[i:i + 800]
+        chunks.append({"id": cid, "page": pno, "text": part})
+        cid += 1
+        i += 600  # 800 ka chunk, 200 ka overlap
+
+json.dump(chunks, open("chunks.json", "w"), ensure_ascii=False, indent=1)
+print(f"{len(reader.pages)} pages, {len(chunks)} chunks")</code></pre></div>
+<p>Apni project report pe chalao.</p>
+<p class="done"><b>Done:</b> chunk count print hota hai, koi chunk khaali nahi, har chunk me page number hai, aur <code>chunks.json</code> khulta hai.</p>
+</div></section>
+<figure class="figblock"><svg class="fig" viewBox="0 0 460 216" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2FD3AC"/></marker></defs><text x="16" y="14" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" text-anchor="start" fill="#2FD3AC">CHUNK.PY</text><rect x="16" y="26" width="428" height="126" rx="9" fill="#101111" stroke="#2E3230"/><text x="30" y="68" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#B7BDBA" xml:space="preserve">part = text[i:i + 800]</text><rect x="17" y="76" width="3" height="18" rx="1.5" fill="#2FD3AC"/><text x="30" y="90" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#2FD3AC" xml:space="preserve">chunks.append({&quot;id&quot;: cid, &quot;page&quot;: pno,</text><text x="30" y="112" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#B7BDBA" xml:space="preserve">               &quot;text&quot;: part})</text><rect x="17" y="120" width="3" height="18" rx="1.5" fill="#2FD3AC"/><text x="30" y="134" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#2FD3AC" xml:space="preserve">i += 600  # 800 ka chunk, 200 ka overlap</text><circle cx="24" cy="170" r="8" fill="#2FD3AC"/><text x="24" y="174" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle" fill="#0B0C0C">1</text><text x="38" y="174" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">The page number travels with the text:</text><circle cx="24" cy="189" r="8" fill="#2FD3AC"/><text x="24" y="193" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle" fill="#0B0C0C">2</text><text x="38" y="193" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">Step 600 with an 800 chunk: the 200 overlap.</text></svg><figcaption>Page number in, overlap out.</figcaption></figure>
+<section class="sec" id="s4">
+<div class="sec-head"><span class="sec-num">04</span><h2>Interview answer</h2></div>
+<div class="sec-body">
+<p>"Chunking is a retrieval design decision, not a preprocessing detail. I chunk per page with overlap so a sentence split across a boundary still gets retrieved, and I keep the page number in metadata so every answer can be cited."</p>
+</div></section>
+<section class="sec" id="s5">
+<div class="sec-head"><span class="sec-num">05</span><h2>Python drill (10 min)</h2></div>
+<div class="sec-body">
+<p><code>pathlib</code> aur JSON. <code>Path("chunks.json").read_text()</code> se padho, <code>json.loads</code> karo, <code>len()</code> print karo. Phir <code>Path.cwd()</code>, <code>Path("x").exists()</code> try karo. <code>open()</code> ke bajaye pathlib ka aadat daal lo.</p>
+</div></section>
+<section class="sec" id="s6">
+<div class="sec-head"><span class="sec-num">06</span><h2>Sources</h2></div>
+<div class="sec-body">
+<ul class="plain"><li><a href="https://pypdf.readthedocs.io/en/stable/user/extract-text.html">https://pypdf.readthedocs.io/en/stable/user/extract-text.html</a></li><li><a href="https://pypi.org/project/pypdf/">https://pypi.org/project/pypdf/</a> (v7.3.1)</li><li><a href="https://ai.google.dev/gemini-api/docs/tokens">https://ai.google.dev/gemini-api/docs/tokens</a></li></ul>
+<p>---</p>
+</div></section>
+<section class="sec" id="videos">
+<div class="sec-head"><span class="sec-num">07</span><h2>Videos</h2></div>
+<div class="sec-body">
+<div class="video">
+<h3><a href="https://www.youtube.com/watch?v=d_CDfVIbODc&amp;t=214">RAG Chunking Explained: Strategies, Chunk Size, Overlap</a></h3>
+<p class="vmeta">Schovia · 16 Jun 2026 · 14:28 · <span class="stamp">watch 05:30</span></p>
+<p>fixed-size chunking aur chunk overlap (chapters: 03:34 aur 04:23).</p>
+<p class="note">is video ka transcript page pe nahi aaya, window video ke apne chapter markers se liya hai.</p>
+</div>
+<div class="video">
+<h3><a href="https://www.youtube.com/watch?v=bLAMpASprhU&amp;t=0">Chunk Size vs Chunk Overlap: Two Different Knobs</a></h3>
+<p class="vmeta">1 Minute Glossary · 13 Nov 2026 · 1:09 · <span class="stamp">watch 01:09 (poora)</span></p>
+<p>size aur overlap do alag knobs hain, 500/50 ke numbers ke saath.</p>
+</div>
+</div></section>
+<nav class="pager">
+<a href="4"><span class="p-label">Previous</span><span class="p-title">Day 4 · retryable vs non-retryable</span></a>
+<a class="next" href="6"><span class="p-label">Next</span><span class="p-title">Day 6 · score, top 3, cited answer</span></a>
+</nav>
+</article>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>AI fast path · one hour a day · 16 Dec – 5 Jan</span>
+    <span><a href="../">All days</a></span>
+  </div>
+</footer>
+<script src="../assets/copy.js"></script>
+</body>
+</html>
