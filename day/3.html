@@ -8,107 +8,116 @@
 <meta name="theme-color" content="#0B0C0C">
 <meta property="og:title" content="Day 3 · structured output + validation gate — AI fast path">
 <meta property="og:description" content="Day 3 of the AI fast path: structured output + validation gate.">
-<meta property="og:type" content="article">
-<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0C0C'/%3E%3Cpath d='M8 22 L16 9 L24 22' stroke='%232FD3AC' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 </head>
 <body>
 <header class="top">
   <div class="top-in">
-    <a class="wordmark" href="../">AI fast path <span>· week 1</span></a>
-    <nav class="top-nav"><a href="../">All days</a></nav>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="side" aria-label="Days menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="wordmark" href="/">AI fast path <span>· week 1</span></a>
+    <span class="top-prog">2 of 7 done</span>
+    <nav class="top-nav"><a href="/">All days</a></nav>
   </div>
 </header>
-<main class="wrap">
-
-<article class="day">
-<p class="label">AI fast path · Day 3</p>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Days"><p class="side-label">Week 1 · 16–22 Dec</p><nav class="side-nav"><a class="side-item is-done" href="/day/1"><span class="side-n">01</span><span class="side-t">API call, tokens, cost</span></a><a class="side-item is-done" href="/day/2"><span class="side-n">02</span><span class="side-t">system instruction vs input, thinking level</span></a><a class="side-item is-current" href="/day/3"><span class="side-n">03</span><span class="side-t">structured output + validation gate</span></a><a class="side-item" href="/day/4"><span class="side-n">04</span><span class="side-t">retryable vs non-retryable</span></a><a class="side-item" href="/day/5"><span class="side-n">05</span><span class="side-t">page se chunk, overlap</span></a><a class="side-item" href="/day/6"><span class="side-n">06</span><span class="side-t">score, top 3, cited answer</span></a><a class="side-item" href="/day/7"><span class="side-n">07</span><span class="side-t">README, repo, CLI</span></a></nav><div class="side-progress"><div class="side-bar"><i style="width:29%"></i></div><p>2 of 7 done</p></div></aside>
+  <main class="main">
+    <details class="toc-m"><summary>On this page</summary><div class="toc-m-body"><a class="toc-link" href="#s1">Concept</a><a class="toc-link" href="#s2">Kyun</a><a class="toc-link" href="#s3">Build</a><a class="toc-link" href="#s4">Interview answer</a><a class="toc-link" href="#s5">Python drill</a><a class="toc-link" href="#s6">Sources</a><a class="toc-link" href="#videos">Videos</a></div></details>
+    <article class="article">
+      <p class="label">AI fast path · Day 3</p>
 <h1>structured output + validation gate</h1>
-<p class="meta" style="margin-top:14px">Fri 18 Dec · week 1 · scheduled</p>
-<figure class="figure"><a href="../assets/day/3.png" aria-label="Open the Day 3 diagram full size"><img src="../assets/day/3.png" width="1200" height="800" alt="Diagram for Day 3: structured output + validation gate"></a><figcaption>Day 3 · open the diagram full size</figcaption></figure>
+<p class="meta">Fri 18 Dec · week 1 · scheduled</p>
+<figure class="figure"><a href="/assets/day/3.png" aria-label="Open the Day 3 diagram full size"><img src="/assets/day/3.png" width="1200" height="800" alt="Diagram for Day 3: structured output + validation gate"></a><figcaption>Day 3 · open the diagram full size</figcaption></figure>
 <section class="sec" id="s1">
-<div class="sec-head"><span class="sec-num">01</span><h2>Concept</h2></div>
+<h2 class="sec-h"><span class="sec-num">01</span><span>Concept</span><a class="anchor" href="#s1" aria-label="Link to this section">#</a></h2>
 <div class="sec-body">
 <p>"JSON me jawab do" bolna kaafi nahi. Model kabhi markdown fence laga deta hai, kabhi field ka naam badal deta hai, kabhi comma bhool jata hai. Isliye schema-constrained output use karte hain: tum ek schema dete ho, API output ko usi shape me generate karta hai. Python me pehle pydantic model likho, uska JSON schema bhejo, aur wapas aaya text <code>model_validate_json()</code> se check karo. Validate fail ho to ek retry, error message ke saath. Analogy: courier se "parcel describe karo" kehne ke bajaye ek form do jisme boxes hain. Form bharne me galti kam hoti hai.</p>
 </div></section>
 <figure class="figblock"><svg class="fig" viewBox="0 0 460 659" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2FD3AC"/></marker></defs><text x="16" y="14" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" text-anchor="start" fill="#2FD3AC">A SCHEMA, THEN A GATE</text><rect x="16" y="30" width="428" height="106" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="42" width="3" height="82" rx="1.5" fill="#2FD3AC"/><text x="32" y="60" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">Request</text><text x="32" y="81" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">The schema is sent, the model</text><text x="32" y="102" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">writes in that shape.</text><line x1="230" y1="136" x2="230" y2="154" stroke="#2FD3AC" stroke-width="2" marker-end="url(#ah)"/><rect x="16" y="156" width="428" height="85" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="168" width="3" height="61" rx="1.5" fill="#2FD3AC"/><text x="32" y="186" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">Text comes back</text><text x="32" y="207" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Still text, not an object.</text><line x1="230" y1="241" x2="230" y2="259" stroke="#2FD3AC" stroke-width="2" marker-end="url(#ah)"/><rect x="16" y="261" width="428" height="106" rx="10" fill="#12211D" stroke="#2FD3AC"/><rect x="17" y="273" width="3" height="82" rx="1.5" fill="#2FD3AC"/><text x="32" y="291" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#2FD3AC">model_validate_json()</text><text x="32" y="312" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Pydantic checks shape, types,</text><text x="32" y="333" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">missing fields.</text><line x1="230" y1="367" x2="230" y2="385" stroke="#2FD3AC" stroke-width="2" marker-end="url(#ah)"/><rect x="16" y="387" width="428" height="106" rx="10" fill="#12211D" stroke="#2FD3AC"/><rect x="17" y="399" width="3" height="82" rx="1.5" fill="#2FD3AC"/><text x="32" y="417" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#2FD3AC">Valid</text><text x="32" y="438" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">A typed object. Code can read</text><text x="32" y="459" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">fields now.</text><rect x="16" y="505" width="428" height="106" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="517" width="3" height="82" rx="1.5" fill="#2FD3AC"/><text x="32" y="535" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">Invalid</text><text x="32" y="556" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">One retry, with the validation</text><text x="32" y="577" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">error back in the prompt.</text><text x="16" y="633" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">One retry only. If it fails again,</text><text x="16" y="649" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">show the error, do not hide it.</text></svg><figcaption>The gate: schema in, validate out, one retry with the error.</figcaption></figure>
 <section class="sec" id="s2">
-<div class="sec-head"><span class="sec-num">02</span><h2>Kyun</h2></div>
+<h2 class="sec-h"><span class="sec-num">02</span><span>Kyun</span><a class="anchor" href="#s2" aria-label="Link to this section">#</a></h2>
 <div class="sec-body">
 <p>Real product me model ka output code padhta hai, insaan nahi. Ek bhi extra bracket poora feature tod deta hai. Ye wahi step hai jahan "demo" aur "software" alag hote hain.</p>
 </div></section>
 <figure class="figblock"><svg class="fig" viewBox="0 0 460 472" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2FD3AC"/></marker></defs><text x="16" y="14" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" text-anchor="start" fill="#2FD3AC">TWO WAYS</text><rect x="16" y="30" width="428" height="169" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="42" width="3" height="145" rx="1.5" fill="#2FD3AC"/><text x="32" y="60" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">&quot;Answer in JSON&quot;</text><text x="32" y="81" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Sometimes a markdown fence,</text><text x="32" y="102" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">sometimes a renamed field,</text><text x="32" y="123" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">sometimes a missing comma.</text><text x="32" y="144" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB"></text><text x="32" y="165" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">The code gets broken JSON.</text><rect x="16" y="213" width="428" height="127" rx="10" fill="#12211D" stroke="#2FD3AC"/><rect x="17" y="225" width="3" height="103" rx="1.5" fill="#2FD3AC"/><text x="32" y="243" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#2FD3AC">Give a schema</text><text x="32" y="264" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">The API generates the output in</text><text x="32" y="285" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">that shape. Still validate: never</text><text x="32" y="306" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">drop the gate.</text><line x1="230" y1="340" x2="230" y2="358" stroke="#2FD3AC" stroke-width="2" marker-end="url(#ah)"/><rect x="16" y="360" width="428" height="106" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="372" width="3" height="82" rx="1.5" fill="#2FD3AC"/><text x="32" y="390" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">model_validate_json()</text><text x="32" y="411" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Both paths meet here. The schema</text><text x="32" y="432" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">path breaks less often.</text></svg><figcaption>Why the schema path breaks less often than asking for JSON.</figcaption></figure>
 <section class="sec" id="s3">
-<div class="sec-head"><span class="sec-num">03</span><h2>Build (~45 min)</h2></div>
+<h2 class="sec-h"><span class="sec-num">03</span><span>Build (~45 min)</span><a class="anchor" href="#s3" aria-label="Link to this section">#</a></h2>
 <div class="sec-body">
 <p><code>extract.py</code>. 5 messy lines banao (college notice jaisi: naam, date, amount, kuch missing). Schema:</p>
-<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button">Copy</button></div><pre><code>from typing import Optional
-from pydantic import BaseModel
+<div class="code"><div class="code-bar"><span class="code-name">extract.py</span><span class="code-lang">python</span><button class="copy" type="button">Copy</button></div><pre><code><span class="tok-k">from</span> typing <span class="tok-k">import</span> <span class="tok-t">Optional</span>
+<span class="tok-k">from</span> pydantic <span class="tok-k">import</span> <span class="tok-t">BaseModel</span>
 
-class Notice(BaseModel):
-    name: str
-    date: Optional[str] = None
-    amount: Optional[int] = None
+<span class="tok-k">class</span> <span class="tok-f">Notice</span>(<span class="tok-t">BaseModel</span>):
+    name: <span class="tok-b">str</span>
+    date: <span class="tok-t">Optional</span>[<span class="tok-b">str</span>] = <span class="tok-k">None</span>
+    amount: <span class="tok-t">Optional</span>[<span class="tok-b">int</span>] = <span class="tok-k">None</span>
 
-r = client.interactions.create(
-    model="gemini-4-hydrogen",
-    input=f"Extract karo. Text:\n{line}",
+r = client.interactions.<span class="tok-f">create</span>(
+    model=<span class="tok-s">"gemini-4-hydrogen"</span>,
+    input=<span class="tok-s">f"Extract karo. Text:\n{line}"</span>,
     response_format={
-        "type": "text",
-        "mime_type": "application/json",
-        "schema": Notice.model_json_schema(),
+        <span class="tok-s">"type"</span>: <span class="tok-s">"text"</span>,
+        <span class="tok-s">"mime_type"</span>: <span class="tok-s">"application/json"</span>,
+        <span class="tok-s">"schema"</span>: <span class="tok-t">Notice</span>.<span class="tok-f">model_json_schema</span>(),
     },
 )
-n = Notice.model_validate_json(r.output_text)</code></pre></div>
+n = <span class="tok-t">Notice</span>.<span class="tok-f">model_validate_json</span>(r.output_text)</code></pre></div>
 <p>5 lines pe loop chalao, valid count print karo. Phir ek line jaan bujh ke aisi do jisme amount missing ho, aur dekho <code>None</code> aata hai ya error. Validation error aaye to ek retry karo jisme error text prompt me wapas daalo.</p>
-<p class="done"><b>Done:</b> 5/5 valid, missing field pe <code>None</code>, aur ek retry log me dikhta hai.</p>
+<div class="callout done"><span class="box-label">Done when</span><p>5/5 valid, missing field pe <code>None</code>, aur ek retry log me dikhta hai.</p></div>
 </div></section>
 <figure class="figblock"><svg class="fig" viewBox="0 0 460 260" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2FD3AC"/></marker></defs><text x="16" y="14" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" text-anchor="start" fill="#2FD3AC">EXTRACT.PY</text><rect x="16" y="26" width="428" height="170" rx="9" fill="#101111" stroke="#2E3230"/><text x="30" y="68" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#B7BDBA" xml:space="preserve">r = client.interactions.create(</text><text x="30" y="90" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#B7BDBA" xml:space="preserve">    input=f&quot;Extract karo. Text:\n{line}&quot;,</text><text x="30" y="112" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#B7BDBA" xml:space="preserve">    response_format={&quot;type&quot;: &quot;text&quot;,</text><text x="30" y="134" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#B7BDBA" xml:space="preserve">        &quot;mime_type&quot;: &quot;application/json&quot;,</text><rect x="17" y="142" width="3" height="18" rx="1.5" fill="#2FD3AC"/><text x="30" y="156" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#2FD3AC" xml:space="preserve">        &quot;schema&quot;: Notice.model_json_schema()})</text><rect x="17" y="164" width="3" height="18" rx="1.5" fill="#2FD3AC"/><text x="30" y="178" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#2FD3AC" xml:space="preserve">n = Notice.model_validate_json(r.output_text)</text><circle cx="24" cy="214" r="8" fill="#2FD3AC"/><text x="24" y="218" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle" fill="#0B0C0C">1</text><text x="38" y="218" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">The schema: this is what holds the shape.</text><circle cx="24" cy="233" r="8" fill="#2FD3AC"/><text x="24" y="237" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle" fill="#0B0C0C">2</text><text x="38" y="237" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">The gate: validate before anything reads it.</text></svg><figcaption>The schema line and the validation line.</figcaption></figure>
 <section class="sec" id="s4">
-<div class="sec-head"><span class="sec-num">04</span><h2>Interview answer</h2></div>
-<div class="sec-body">
+<h2 class="sec-h"><span class="sec-num">04</span><span>Interview answer</span><a class="anchor" href="#s4" aria-label="Link to this section">#</a></h2>
+<div class="sec-body interview">
+<p class="box-label">Read this twice</p>
 <p>"I use schema-constrained structured output with pydantic validation, and one retry that feeds the validation error back. Prompt-only JSON breaks in production; a schema plus validation makes the failure loud instead of silent."</p>
 </div></section>
 <section class="sec" id="s5">
-<div class="sec-head"><span class="sec-num">05</span><h2>Python drill (10 min)</h2></div>
+<h2 class="sec-h"><span class="sec-num">05</span><span>Python drill (10 min)</span><a class="anchor" href="#s5" aria-label="Link to this section">#</a></h2>
 <div class="sec-body">
 <p><code>Optional</code>, <code>Literal</code>, aur default values. Ek chhota model banao jisme ek field <code>Literal["spam", "ham"]</code> ho, aur ek <code>Optional[int] = None</code>. <code>print(Model.model_json_schema())</code> chala ke dekho schema kaisa dikhta hai.</p>
 </div></section>
 <section class="sec" id="s6">
-<div class="sec-head"><span class="sec-num">06</span><h2>Sources</h2></div>
+<h2 class="sec-h"><span class="sec-num">06</span><span>Sources</span><a class="anchor" href="#s6" aria-label="Link to this section">#</a></h2>
 <div class="sec-body">
 <ul class="plain"><li><a href="https://ai.google.dev/gemini-api/docs/structured-output">https://ai.google.dev/gemini-api/docs/structured-output</a></li><li><a href="https://developers.openai.com/api/docs/guides/structured-outputs">https://developers.openai.com/api/docs/guides/structured-outputs</a> (concept same, OpenAI side)</li><li><a href="https://ai.google.dev/gemini-api/docs/troubleshooting">https://ai.google.dev/gemini-api/docs/troubleshooting</a> (repeated text / escape sequence issues in structured output)</li></ul>
 <p>---</p>
 </div></section>
 <section class="sec" id="videos">
-<div class="sec-head"><span class="sec-num">07</span><h2>Videos</h2></div>
+<h2 class="sec-h"><span class="sec-num">07</span><span>Videos</span><a class="anchor" href="#videos" aria-label="Link to this section">#</a></h2>
 <div class="sec-body">
 <div class="video">
 <h3><a href="https://www.youtube.com/watch?v=gsJxuvdSa68&amp;t=450">Hands-On Structured Outputs in LLMs (JSON Mode, Pydantic)</a></h3>
 <p class="vmeta">Techfluencer's Quest · 12 Jun 2026 · 20:03 · <span class="stamp">watch 11:40</span></p>
 <p>"JSON me do" se JSON mode tak, phir Pydantic schema — reliability kaise badhti hai.</p>
-<p class="note">OpenAI SDK (<code>parse</code>, <code>response_format</code>) dikhata hai. Gemini me same idea: <code>interactions.create</code> + <code>response_format</code> me schema.</p>
+<div class="callout note"><span class="box-label">Note</span><p>OpenAI SDK (<code>parse</code>, <code>response_format</code>) dikhata hai. Gemini me same idea: <code>interactions.create</code> + <code>response_format</code> me schema.</p></div>
 </div>
 <div class="video">
 <h3><a href="https://www.youtube.com/watch?v=IcBrFmhWFJk&amp;t=0">Constrained Decoding: How AI Agents Are Forced to Return Valid JSON</a></h3>
 <p class="vmeta">scrollypedia · 9 Aug 2026 · 7:28 · <span class="stamp">watch 07:28 (poora video)</span></p>
 <p>andar se schema-valid JSON kaise force hota hai (schema se state machine). Chhota video hai, poora dekh lo.</p>
-<p class="note">is video me chapter markers nahi hain, isliye poora video diya hai.</p>
+<div class="callout note"><span class="box-label">Note</span><p>is video me chapter markers nahi hain, isliye poora video diya hai.</p></div>
 </div>
 </div></section>
-<nav class="pager">
-<a href="2"><span class="p-label">Previous</span><span class="p-title">Day 2 · system instruction vs input, thinking level</span></a>
-<a class="next" href="4"><span class="p-label">Next</span><span class="p-title">Day 4 · retryable vs non-retryable</span></a>
+<nav class="pager" aria-label="Day navigation">
+<a class="pg prev" href="/day/2"><span class="pg-label">Previous</span><span class="pg-title"><span class="pg-n">Day 02</span> system instruction vs input, thinking level</span></a>
+<a class="pg next" href="/day/4"><span class="pg-label">Next</span><span class="pg-title"><span class="pg-n">Day 04</span> retryable vs non-retryable</span></a>
 </nav>
-</article>
-</main>
+    </article>
+  </main>
+  <nav class="toc" aria-label="On this page"><p class="toc-label">On this page</p><a class="toc-link" href="#s1">Concept</a><a class="toc-link" href="#s2">Kyun</a><a class="toc-link" href="#s3">Build</a><a class="toc-link" href="#s4">Interview answer</a><a class="toc-link" href="#s5">Python drill</a><a class="toc-link" href="#s6">Sources</a><a class="toc-link" href="#videos">Videos</a></nav>
+</div>
+<div class="scrim" id="scrim" hidden></div>
 <footer>
   <div class="wrap foot">
     <span>AI fast path · one hour a day · 16 Dec – 5 Jan</span>
-    <span><a href="../">All days</a></span>
+    <span><a href="/">All days</a></span>
   </div>
 </footer>
-<script src="../assets/copy.js?v=2"></script>
+<script src="/assets/site.js?v=3"></script>
 </body>
 </html>

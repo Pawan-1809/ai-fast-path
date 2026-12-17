@@ -8,24 +8,31 @@
 <meta name="theme-color" content="#0B0C0C">
 <meta property="og:title" content="AI fast path — one hour a day, seven days of AI engineering">
 <meta property="og:description" content="A daily AI engineering path. Each day: the concept, the build, the done criteria, the interview answer, the videos and the sources.">
-<meta property="og:type" content="article">
-<link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0C0C'/%3E%3Cpath d='M8 22 L16 9 L24 22' stroke='%232FD3AC' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 </head>
 <body>
 <header class="top">
   <div class="top-in">
-    <a class="wordmark" href="">AI fast path <span>· week 1</span></a>
-    <nav class="top-nav"><a href="">All days</a></nav>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="side" aria-label="Days menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="wordmark" href="/">AI fast path <span>· week 1</span></a>
+    
+    <nav class="top-nav"><a href="/">All days</a></nav>
   </div>
 </header>
-<main class="wrap">
-
-<section class="intro">
+<div class="shell">
+  <aside class="side" id="side" aria-label="Days"><p class="side-label">Week 1 · 16–22 Dec</p><nav class="side-nav"><a class="side-item is-done" href="/day/1"><span class="side-n">01</span><span class="side-t">API call, tokens, cost</span></a><a class="side-item is-done" href="/day/2"><span class="side-n">02</span><span class="side-t">system instruction vs input, thinking level</span></a><a class="side-item" href="/day/3"><span class="side-n">03</span><span class="side-t">structured output + validation gate</span></a><a class="side-item" href="/day/4"><span class="side-n">04</span><span class="side-t">retryable vs non-retryable</span></a><a class="side-item" href="/day/5"><span class="side-n">05</span><span class="side-t">page se chunk, overlap</span></a><a class="side-item" href="/day/6"><span class="side-n">06</span><span class="side-t">score, top 3, cited answer</span></a><a class="side-item" href="/day/7"><span class="side-n">07</span><span class="side-t">README, repo, CLI</span></a></nav><div class="side-progress"><div class="side-bar"><i style="width:29%"></i></div><p>2 of 7 done</p></div></aside>
+  <main class="main">
+    
+    <article class="article">
+      <section class="intro">
 <p class="label">AI fast path · 16 Dec – 5 Jan</p>
 <h1>Ek ghanta, roz.</h1>
 <p class="dek">Roz ek ghanta: 15 minute padhna, 45 minute banana. Har hafte ke end pe ek cheez live jaani chahiye, warna wo seekhna nahi.</p>
+<div class="progress-row"><div class="side-bar"><i style="width:29%"></i></div><span>2 of 7 done</span></div>
 </section>
 <section class="week">
 <div class="week-head"><h2>Week 1 · 16–22 Dec</h2><span class="meta">API theek se, phir PDF se jawab dene wala CLI</span></div>
@@ -41,16 +48,20 @@
 <section class="week">
 <div class="week-head"><h2>After that</h2><span class="meta">not written yet</span></div>
 <ul class="rows">
-<li class="row coming"><div class="row-in"><span class="num">Week 2</span><span class="topic">embeddings, RAG, FastAPI, deploy<span class="tag">coming</span></span><span class="when"></span></div></li>
-<li class="row coming"><div class="row-in"><span class="num">Week 3</span><span class="topic">eval, tool calling, Mezbaan<span class="tag">coming</span></span><span class="when"></span></div></li>
+<li class="row coming"><div class="row-in"><span class="num">Week 2</span><span class="topic">embeddings, RAG, FastAPI, deploy · 23–29 Dec<span class="tag">coming</span></span><span class="when"></span></div></li>
+<li class="row coming"><div class="row-in"><span class="num">Week 3</span><span class="topic">eval, tool calling, Mezbaan · 30 Dec – 5 Jan<span class="tag">coming</span></span><span class="when"></span></div></li>
 </ul></section>
-</main>
+    </article>
+  </main>
+  
+</div>
+<div class="scrim" id="scrim" hidden></div>
 <footer>
   <div class="wrap foot">
     <span>AI fast path · one hour a day · 16 Dec – 5 Jan</span>
-    <span><a href="">All days</a></span>
+    <span><a href="/">All days</a></span>
   </div>
 </footer>
-<script src="assets/copy.js?v=2"></script>
+<script src="/assets/site.js?v=3"></script>
 </body>
 </html>

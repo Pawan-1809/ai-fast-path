@@ -8,60 +8,67 @@
 <meta name="theme-color" content="#0B0C0C">
 <meta property="og:title" content="Day 7 · README, repo, CLI — AI fast path">
 <meta property="og:description" content="Day 7 of the AI fast path: README, repo, CLI.">
-<meta property="og:type" content="article">
-<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0C0C'/%3E%3Cpath d='M8 22 L16 9 L24 22' stroke='%232FD3AC' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 </head>
 <body>
 <header class="top">
   <div class="top-in">
-    <a class="wordmark" href="../">AI fast path <span>· week 1</span></a>
-    <nav class="top-nav"><a href="../">All days</a></nav>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="side" aria-label="Days menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="wordmark" href="/">AI fast path <span>· week 1</span></a>
+    <span class="top-prog">2 of 7 done</span>
+    <nav class="top-nav"><a href="/">All days</a></nav>
   </div>
 </header>
-<main class="wrap">
-
-<article class="day">
-<p class="label">AI fast path · Day 7</p>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Days"><p class="side-label">Week 1 · 16–22 Dec</p><nav class="side-nav"><a class="side-item is-done" href="/day/1"><span class="side-n">01</span><span class="side-t">API call, tokens, cost</span></a><a class="side-item is-done" href="/day/2"><span class="side-n">02</span><span class="side-t">system instruction vs input, thinking level</span></a><a class="side-item" href="/day/3"><span class="side-n">03</span><span class="side-t">structured output + validation gate</span></a><a class="side-item" href="/day/4"><span class="side-n">04</span><span class="side-t">retryable vs non-retryable</span></a><a class="side-item" href="/day/5"><span class="side-n">05</span><span class="side-t">page se chunk, overlap</span></a><a class="side-item" href="/day/6"><span class="side-n">06</span><span class="side-t">score, top 3, cited answer</span></a><a class="side-item is-current" href="/day/7"><span class="side-n">07</span><span class="side-t">README, repo, CLI</span></a></nav><div class="side-progress"><div class="side-bar"><i style="width:29%"></i></div><p>2 of 7 done</p></div></aside>
+  <main class="main">
+    <details class="toc-m"><summary>On this page</summary><div class="toc-m-body"><a class="toc-link" href="#s1">Concept</a><a class="toc-link" href="#s2">Kyun</a><a class="toc-link" href="#s3">Build</a><a class="toc-link" href="#s4">Interview answer</a><a class="toc-link" href="#s5">Python drill</a><a class="toc-link" href="#s6">Sources</a><a class="toc-link" href="#videos">Videos</a></div></details>
+    <article class="article">
+      <p class="label">AI fast path · Day 7</p>
 <h1>README, repo, CLI</h1>
-<p class="meta" style="margin-top:14px">Tue 22 Dec · week 1 · scheduled</p>
-<figure class="figure"><a href="../assets/day/7.png" aria-label="Open the Day 7 diagram full size"><img src="../assets/day/7.png" width="1200" height="800" alt="Diagram for Day 7: README, repo, CLI"></a><figcaption>Day 7 · open the diagram full size</figcaption></figure>
+<p class="meta">Tue 22 Dec · week 1 · scheduled</p>
+<figure class="figure"><a href="/assets/day/7.png" aria-label="Open the Day 7 diagram full size"><img src="/assets/day/7.png" width="1200" height="800" alt="Diagram for Day 7: README, repo, CLI"></a><figcaption>Day 7 · open the diagram full size</figcaption></figure>
 <section class="sec" id="s1">
-<div class="sec-head"><span class="sec-num">01</span><h2>Concept</h2></div>
+<h2 class="sec-h"><span class="sec-num">01</span><span>Concept</span><a class="anchor" href="#s1" aria-label="Link to this section">#</a></h2>
 <div class="sec-body">
 <p>Project tab khatam nahi hota jab tumhare laptop pe chalta hai. Tab hota hai jab koi ajnabi clone karke chala le. Isliye teen cheezein: pinned dependencies, env template, aur README jo bina tumhare kaam kare. Analogy: cooked dish vs recipe. Recipe ke bina dish sirf tumhare ghar me milti hai.</p>
 </div></section>
 <figure class="figblock"><svg class="fig" viewBox="0 0 460 370" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2FD3AC"/></marker></defs><rect x="16" y="30" width="428" height="85" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="42" width="3" height="61" rx="1.5" fill="#2FD3AC"/><text x="32" y="60" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">git clone</text><text x="32" y="81" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">A fresh folder, not your laptop.</text><text x="432" y="52" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" text-anchor="end" fill="#6E7370">01</text><line x1="230" y1="115" x2="230" y2="131" stroke="#2FD3AC" stroke-width="2" marker-end="url(#ah)"/><rect x="16" y="135" width="428" height="85" rx="10" fill="#151616" stroke="#2E3230"/><rect x="17" y="147" width="3" height="61" rx="1.5" fill="#2FD3AC"/><text x="32" y="165" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#F1F2F0">README follow</text><text x="32" y="186" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Install and run from the README alone.</text><text x="432" y="157" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" text-anchor="end" fill="#6E7370">02</text><line x1="230" y1="220" x2="230" y2="236" stroke="#2FD3AC" stroke-width="2" marker-end="url(#ah)"/><rect x="16" y="240" width="428" height="106" rx="10" fill="#12211D" stroke="#2FD3AC"/><rect x="17" y="252" width="3" height="82" rx="1.5" fill="#2FD3AC"/><text x="32" y="270" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#2FD3AC">It runs</text><text x="32" y="291" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">Done. If it does not run, the</text><text x="32" y="312" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#A9ADAB">README is wrong, not the code.</text><text x="432" y="262" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" text-anchor="end" fill="#6E7370">03</text></svg><figcaption>The only test that counts: a stranger clones and runs it.</figcaption></figure>
 <section class="sec" id="s2">
-<div class="sec-head"><span class="sec-num">02</span><h2>Kyun</h2></div>
+<h2 class="sec-h"><span class="sec-num">02</span><span>Kyun</span><a class="anchor" href="#s2" aria-label="Link to this section">#</a></h2>
 <div class="sec-body">
 <p>January me jo bhi recruiter ya interviewer repo kholega, wo 2 minute me decide karega. README hi tumhara pehla interview hai.</p>
 </div></section>
 <section class="sec" id="s3">
-<div class="sec-head"><span class="sec-num">03</span><h2>Build (~45 min)</h2></div>
+<h2 class="sec-h"><span class="sec-num">03</span><span>Build (~45 min)</span><a class="anchor" href="#s3" aria-label="Link to this section">#</a></h2>
 <div class="sec-body">
 <ul class="plain"><li><code>pip freeze &gt; requirements.txt</code> (ya kam se kam <code>google-genai</code>, <code>pypdf</code>, <code>python-dotenv</code> versions pin karo).</li><li><code>.env.example</code> me <code>GEMINI_API_KEY=your_key_here</code>.</li><li>README: ek line me kya hai, kaise chalana hai (commands), ek screenshot ya sample output, aur "Known limits" section, jisme likho: scanned PDF pe kuch nahi milta, keyword scoring weak hai, free tier pe rate limit hai.</li><li><code>chunk</code> aur <code>ask</code> ko ek hi CLI me <code>argparse</code> subcommands se jodo, taaki <code>python cli.py ask report.pdf "..."</code> chale.</li></ul>
-<p class="done"><b>Done:</b> <code>/tmp</code> me naya folder banao, <code>git clone</code> karo, sirf README follow karke chalao. Chal gaya to done. Nahi chala to README galat hai, code nahi.</p>
+<div class="callout done"><span class="box-label">Done when</span><p><code>/tmp</code> me naya folder banao, <code>git clone</code> karo, sirf README follow karke chalao. Chal gaya to done. Nahi chala to README galat hai, code nahi.</p></div>
 </div></section>
 <figure class="figblock"><svg class="fig" viewBox="0 0 460 322" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2FD3AC"/></marker></defs><text x="16" y="14" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" text-anchor="start" fill="#2FD3AC">THE README SECTIONS</text><rect x="16" y="32" width="428" height="44" rx="8" fill="#151616" stroke="#2E3230"/><rect x="17" y="42" width="3" height="24" rx="1.5" fill="#2FD3AC"/><text x="34" y="59" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" text-anchor="start" fill="#F1F2F0">One line: what this is</text><rect x="16" y="84" width="428" height="44" rx="8" fill="#151616" stroke="#2E3230"/><rect x="17" y="94" width="3" height="24" rx="1.5" fill="#2FD3AC"/><text x="34" y="111" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" text-anchor="start" fill="#F1F2F0">Install and run commands</text><rect x="16" y="136" width="428" height="44" rx="8" fill="#151616" stroke="#2E3230"/><rect x="17" y="146" width="3" height="24" rx="1.5" fill="#2FD3AC"/><text x="34" y="163" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" text-anchor="start" fill="#F1F2F0">Sample output or a screenshot</text><rect x="16" y="188" width="428" height="34" rx="8" fill="#151616" stroke="#2E3230"/><rect x="17" y="198" width="3" height="14" rx="1.5" fill="#2FD3AC"/><text x="34" y="210" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" text-anchor="start" fill="#F1F2F0">Known limits: scanned PDF, weak</text><rect x="16" y="230" width="428" height="44" rx="8" fill="#151616" stroke="#2E3230"/><rect x="17" y="240" width="3" height="24" rx="1.5" fill="#2FD3AC"/><text x="34" y="257" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" text-anchor="start" fill="#F1F2F0">scoring, free tier rate limit</text><text x="16" y="296" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">Pinned dependencies and an .env.example</text><text x="16" y="312" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" text-anchor="start" fill="#A9ADAB">too: without them a clone will not run.</text></svg><figcaption>The four sections a reviewer looks for, in order.</figcaption></figure>
+<div class="tablewrap"><table class="cmp"><caption>What the README has to carry</caption><thead><tr><th scope="col">Part</th><th scope="col">What goes in it</th></tr></thead><tbody><tr><td>Title and one line</td><td>What the project is</td></tr><tr><td>Install and run</td><td>The commands, copy-paste ready</td></tr><tr><td>Sample output</td><td>A screenshot or pasted output</td></tr><tr><td>Known limits</td><td>Scanned PDF, weak scoring, free tier rate limit</td></tr><tr><td>Dependencies and env</td><td>Pinned versions, .env.example</td></tr></tbody></table></div>
 <section class="sec" id="s4">
-<div class="sec-head"><span class="sec-num">04</span><h2>Interview answer</h2></div>
-<div class="sec-body">
+<h2 class="sec-h"><span class="sec-num">04</span><span>Interview answer</span><a class="anchor" href="#s4" aria-label="Link to this section">#</a></h2>
+<div class="sec-body interview">
+<p class="box-label">Read this twice</p>
 <p>"I ship repos that a stranger can run: pinned deps, an env template, and a README with setup, sample output and known limitations. That way the reviewer tests the project instead of asking me questions about it."</p>
 </div></section>
 <section class="sec" id="s5">
-<div class="sec-head"><span class="sec-num">05</span><h2>Python drill (10 min)</h2></div>
+<h2 class="sec-h"><span class="sec-num">05</span><span>Python drill (10 min)</span><a class="anchor" href="#s5" aria-label="Link to this section">#</a></h2>
 <div class="sec-body">
 <p><code>if __name__ == "__main__":</code> aur <code>argparse</code> subcommands. Ek file me do subcommand banao (<code>add</code>, <code>list</code>) aur <code>python f.py add 2 3</code> chalao. Yahi pattern kal ke CLI me use hoga.</p>
 </div></section>
 <section class="sec" id="s6">
-<div class="sec-head"><span class="sec-num">06</span><h2>Sources</h2></div>
+<h2 class="sec-h"><span class="sec-num">06</span><span>Sources</span><a class="anchor" href="#s6" aria-label="Link to this section">#</a></h2>
 <div class="sec-body">
 <ul class="plain"><li><a href="https://docs.python.org/3/library/argparse.html">https://docs.python.org/3/library/argparse.html</a></li><li><a href="https://docs.python.org/3/tutorial/inputoutput.html">https://docs.python.org/3/tutorial/inputoutput.html</a></li><li><a href="https://ai.google.dev/gemini-api/docs/quickstart">https://ai.google.dev/gemini-api/docs/quickstart</a></li></ul>
 </div></section>
 <section class="sec" id="videos">
-<div class="sec-head"><span class="sec-num">07</span><h2>Videos</h2></div>
+<h2 class="sec-h"><span class="sec-num">07</span><span>Videos</span><a class="anchor" href="#videos" aria-label="Link to this section">#</a></h2>
 <div class="sec-body">
 <div class="video">
 <h3><a href="https://www.youtube.com/watch?v=E6NO0rgFub4&amp;t=245">How To Write a USEFUL README On Github</a></h3>
@@ -74,18 +81,20 @@
 <p><code>sys.argv</code> manually kyun nahi, argparse se friendly CLI kaise banti hai.</p>
 </div>
 </div></section>
-<nav class="pager">
-<a href="6"><span class="p-label">Previous</span><span class="p-title">Day 6 · score, top 3, cited answer</span></a>
-<a class="next" href="../"><span class="p-label">Back to</span><span class="p-title">All days</span></a>
+<nav class="pager" aria-label="Day navigation">
+<a class="pg prev" href="/day/6"><span class="pg-label">Previous</span><span class="pg-title"><span class="pg-n">Day 06</span> score, top 3, cited answer</span></a>
 </nav>
-</article>
-</main>
+    </article>
+  </main>
+  <nav class="toc" aria-label="On this page"><p class="toc-label">On this page</p><a class="toc-link" href="#s1">Concept</a><a class="toc-link" href="#s2">Kyun</a><a class="toc-link" href="#s3">Build</a><a class="toc-link" href="#s4">Interview answer</a><a class="toc-link" href="#s5">Python drill</a><a class="toc-link" href="#s6">Sources</a><a class="toc-link" href="#videos">Videos</a></nav>
+</div>
+<div class="scrim" id="scrim" hidden></div>
 <footer>
   <div class="wrap foot">
     <span>AI fast path · one hour a day · 16 Dec – 5 Jan</span>
-    <span><a href="../">All days</a></span>
+    <span><a href="/">All days</a></span>
   </div>
 </footer>
-<script src="../assets/copy.js?v=2"></script>
+<script src="/assets/site.js?v=3"></script>
 </body>
 </html>
