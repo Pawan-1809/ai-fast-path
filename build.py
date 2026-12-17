@@ -258,7 +258,7 @@ def main():
             parts.append(
                 '<figure class="figure"><a href="../assets/day/%d.png" aria-label="Open the Day %d diagram full size">'
                 '<img src="../assets/day/%d.png" width="1200" height="800" alt="Diagram for Day %d: %s"></a>'
-                '<figcaption>Day %d · tap the diagram for full size</figcaption></figure>'
+                '<figcaption>Day %d · open the diagram full size</figcaption></figure>'
                 % (n, n, n, n, esc(d['topic']), n))
         for sec in d['sections']:
             lines = sec['lines']

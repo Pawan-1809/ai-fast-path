@@ -20,7 +20,7 @@
   --ink-3:#7E8381;
   --teal:#2FD3AC;
   --teal-dim:#1B6E5C;
-  --measure:68ch;
+  --measure:70ch;
   --wrap:1060px;
   --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -86,10 +86,10 @@ p strong,li strong{color:var(--ink);font-weight:600}
 }
 
 /* ---------- day page ---------- */
-.day{padding:52px 0 0}
+.day{padding:52px 0 0;max-width:740px;margin:0 auto}
 .day-head{max-width:var(--measure)}
 .day h1{max-width:20ch}
-.figure{margin:34px 0 8px;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:var(--panel-2)}
+.figure{margin:34px 0 8px;max-width:740px;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:var(--panel-2)}
 .figure figcaption{font:400 12px/1.5 var(--mono);color:var(--ink-3);padding:10px 14px;border-top:1px solid var(--line)}
 
 .sec{margin-top:56px;scroll-margin-top:24px}
