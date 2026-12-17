@@ -19,6 +19,21 @@ Each page is built from that day's own lesson text. Nothing is rewritten here, a
 7. Sources.
 8. Videos, each with its timestamp.
 
+## The page shell
+
+The lesson text is unchanged; the frame around it follows the reference sites (W3Schools, GeeksforGeeks) so a page can be read by jumping around instead of scrolling end to end.
+
+- **Left sidebar**, every page: Day 1–7 with each day's topic, the current day highlighted, delivered days ticked in the accent colour, and a progress bar with "N of 7 done". On a phone it slides in from the left behind a menu button, with a dimmed backdrop, closing on backdrop click or Escape.
+- **On this page**, right column on a laptop, sticky, one entry per section, with the section you are reading lit in the accent colour (an `IntersectionObserver` in `assets/site.js`, and the first entry is lit before any scrolling). On a phone the same list is a collapsible panel under the page title.
+- **Numbered section headers** (`01 Concept`, `02 Kyun`, …) with a `#` anchor on hover, so any section can be linked directly.
+- **Code blocks** on a light panel (`#F5F7F5`) that contrasts the dark page: filename tab, language label, copy button, and real Python syntax colouring done at build time by `highlight.py` (keywords, strings, comments, calls, numbers) — no client-side highlighter, no extra request.
+- **Callouts** for the done criteria, the video notes and the interview answer, each with its own label and colour so the interview answer is not mistaken for ordinary prose.
+- **Comparison tables** where the day really compares things (retryable vs not, model choice, chunking), with a caption, a ruled header and alternating rows.
+- **Pager** at the foot: Previous and Next as large blocks carrying the day number and topic.
+- **Type**: body 17.5px on desktop, 16.5px on a phone, line height 1.65, measure capped near 68 characters, real `h2`/`h3` hierarchy. Dark ground, one teal accent, one graphite tone for structure. No gradients, no shadows, no emoji.
+
+Breakpoints: 1180px (sidebar narrows), 900px (right column folds away, menu button appears), 560px (single column).
+
 ## Copyable code blocks
 
 Every code block has a Copy button in its title bar. It uses `navigator.clipboard.writeText`, and falls back to a hidden textarea plus `document.execCommand('copy')` when the clipboard API is unavailable or the page is not a secure context. The button reads "Copied" for 1.6 seconds, then goes back to "Copy". The script is one small file, `assets/copy.js`, loaded normally, so the page keeps a strict `script-src 'self'` policy and needs no inline JavaScript.
